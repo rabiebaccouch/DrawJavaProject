@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane
+        xmlns:fx="http://javafx.com/fxml/1"
+        fx:controller="controller.MainController"
+        styleClass="root-pane"
+        xmlns="http://javafx.com/javafx/21">
+
+    <!-- ====================================================== TOP ====== -->
+    <top>
+        <VBox>
+            <!-- Menu bar -->
+            <MenuBar styleClass="menu-bar">
+                <Menu text="_File">
+                    <MenuItem text="New"       onAction="#handleNew"    accelerator="Ctrl+N"/>
+                    <MenuItem text="Open…"     onAction="#handleOpen"   accelerator="Ctrl+O"/>
+                    <MenuItem text="Save"      onAction="#handleSave"   accelerator="Ctrl+S"/>
+                    <MenuItem text="Save As…"  onAction="#handleSaveAs" accelerator="Ctrl+Shift+S"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Exit"      onAction="#handleExit"/>
+                </Menu>
+                <Menu text="_Edit">
+                    <MenuItem text="Undo"      onAction="#handleUndo"   accelerator="Ctrl+Z"/>
+                    <MenuItem text="Delete"    onAction="#handleDelete" accelerator="Delete"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Clear All" onAction="#handleClearAll"/>
+                </Menu>
+            </MenuBar>
+
+            <!-- Main toolbar -->
+            <ToolBar styleClass="main-toolbar">
+
+                <!-- File operations -->
+                <Button text="New"     onAction="#handleNew"    styleClass="tb-btn"/>
+                <Button text="Open"    onAction="#handleOpen"   styleClass="tb-btn"/>
+                <Button text="Save"    onAction="#handleSave"   styleClass="tb-btn"/>
+                <Button text="Save As" onAction="#handleSaveAs" styleClass="tb-btn"/>
+                <Separator/>
+
+                <!-- Edit operations -->
+                <Button text="Undo"   onAction="#handleUndo"   styleClass="tb-btn"/>
+                <Button text="Delete" onAction="#handleDelete"  styleClass="tb-btn"/>
+                <Separator/>
+
+                <!-- Mode toggle -->
+                <ToggleButton fx:id="selectModeBtn"
+                              text="⊹ Select"
+                              onAction="#handleSelectMode"
+                              styleClass="tb-btn, mode-btn"/>
+                <Separator/>
+
+                <!-- Fill colour -->
+                <Label text="Fill:" styleClass="tb-label"/>
+                <ColorPicker fx:id="fillColorPicker"
+                             onAction="#handleFillColorChange"
+                             prefWidth="80"
+                             styleClass="color-picker"/>
+
+                <!-- Stroke colour -->
+                <Label text="Stroke:" styleClass="tb-label"/>
+                <ColorPicker fx:id="strokeColorPicker"
+                             onAction="#handleStrokeColorChange"
+                             prefWidth="80"
+                             styleClass="color-picker"/>
+                <Separator/>
+
+                <!-- Thickness -->
+                <Label text="Size:" styleClass="tb-label"/>
+                <ComboBox fx:id="thicknessCombo"
+                          onAction="#handleThicknessChange"
+                          prefWidth="70"/>
+                <Separator/>
+
+                <!-- Clear -->
+                <Button text="Clear All" onAction="#handleClearAll" styleClass="tb-btn"/>
+            </ToolBar>
+        </VBox>
+    </top>
+
+    <!-- ====================================================== LEFT ====== -->
+    <left>
+        <VBox styleClass="shape-palette" spacing="8" prefWidth="95">
+            <padding><Insets top="12" right="6" bottom="12" left="6"/></padding>
+
+            <Label text="SHAPES" styleClass="palette-title"/>
+
+            <ToggleButton fx:id="rectBtn"
+                          text="▭  Rect"
+                          userData="RECTANGLE"
+                          maxWidth="Infinity"
+                          styleClass="shape-btn"/>
+            <ToggleButton fx:id="circleBtn"
+                          text="○  Circle"
+                          userData="CIRCLE"
+                          maxWidth="Infinity"
+                          styleClass="shape-btn"/>
+            <ToggleButton fx:id="lineBtn"
+                          text="╱  Line"
+                          userData="LINE"
+                          maxWidth="Infinity"
+                          styleClass="shape-btn"/>
+            <ToggleButton fx:id="triangleBtn"
+                          text="△  Tri"
+                          userData="TRIANGLE"
+                          maxWidth="Infinity"
+                          styleClass="shape-btn"/>
+            <ToggleButton fx:id="ellipseBtn"
+                          text="⬭  Ellipse"
+                          userData="ELLIPSE"
+                          maxWidth="Infinity"
+                          styleClass="shape-btn"/>
+
+            <Separator/>
+
+            <!-- Quick colour chips -->
+            <Label text="QUICK FILL" styleClass="palette-title"/>
+            <HBox spacing="4" alignment="CENTER">
+                <Button styleClass="chip" style="-fx-background-color:#e53935;"
+                        onAction="#handleFillColorChange" userData="#e53935" prefWidth="16" prefHeight="16"/>
+                <Button styleClass="chip" style="-fx-background-color:#1e88e5;"
+                        onAction="#handleFillColorChange" userData="#1e88e5" prefWidth="16" prefHeight="16"/>
+                <Button styleClass="chip" style="-fx-background-color:#43a047;"
+                        onAction="#handleFillColorChange" userData="#43a047" prefWidth="16" prefHeight="16"/>
+                <Button styleClass="chip" style="-fx-background-color:#fdd835;"
+                        onAction="#handleFillColorChange" userData="#fdd835" prefWidth="16" prefHeight="16"/>
+            </HBox>
+            <HBox spacing="4" alignment="CENTER">
+                <Button styleClass="chip" style="-fx-background-color:#ffffff;-fx-border-color:#ccc;"
+                        onAction="#handleFillColorChange" userData="#ffffff" prefWidth="16" prefHeight="16"/>
+                <Button styleClass="chip" style="-fx-background-color:#212121;"
+                        onAction="#handleFillColorChange" userData="#212121" prefWidth="16" prefHeight="16"/>
+                <Button styleClass="chip" style="-fx-background-color:#ff6f00;"
+                        onAction="#handleFillColorChange" userData="#ff6f00" prefWidth="16" prefHeight="16"/>
+                <Button styleClass="chip" style="-fx-background-color:transparent;-fx-border-color:#ccc;"
+                        onAction="#handleFillColorChange" userData="transparent" prefWidth="16" prefHeight="16"/>
+            </HBox>
+        </VBox>
+    </left>
+
+    <!-- ====================================================== CENTRE ==== -->
+    <center>
+        <ScrollPane fx:id="canvasScroll"
+                    fitToWidth="false"
+                    fitToHeight="false"
+                    styleClass="canvas-scroll"
+                    pannable="false">
+            <Pane fx:id="drawingCanvas"
+                  prefWidth="1400"
+                  prefHeight="900"
+                  styleClass="drawing-canvas"
+                  onMousePressed="#onCanvasMousePressed"
+                  onMouseDragged="#onCanvasMouseDragged"
+                  onMouseReleased="#onCanvasMouseReleased"
+                  onMouseMoved="#onCanvasMouseMoved"/>
+        </ScrollPane>
+    </center>
+
+    <!-- ====================================================== BOTTOM ==== -->
+    <bottom>
+        <HBox styleClass="status-bar" spacing="12" alignment="CENTER_LEFT">
+            <padding><Insets top="4" right="10" bottom="4" left="10"/></padding>
+
+            <Label text="Logger:" styleClass="tb-label"/>
+            <ComboBox fx:id="loggerCombo"
+                      onAction="#handleLoggerChange"
+                      prefWidth="170"/>
+
+            <Separator orientation="VERTICAL"/>
+
+            <Label fx:id="statusLabel"
+                   text="Ready"
+                   styleClass="status-label"
+                   maxWidth="Infinity"
+                   HBox.hgrow="ALWAYS"/>
+
+            <Label fx:id="coordsLabel"
+                   text="x: 0  y: 0"
+                   styleClass="coords-label"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

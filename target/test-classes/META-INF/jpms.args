@@ -1,0 +1,4 @@
+--patch-module
+drawfx=_
+--add-reads
+drawfx=ALL-UNNAMED
